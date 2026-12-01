@@ -17,7 +17,7 @@ const PRICING: Record<string, Pricing> = {
   "family-plaue-design-3":  { price: "$25", dimensions: "12″ × 10″ approx" },
 
   // ---------- Name Plaques ----------
-  "name-plaque-1":          { price: "$30", dimensions: "6″ circle" },
+  "name-plaque-1":          { price: "$30 each", dimensions: "6″ circle" },
   "name-plaque-2":          { price: "$20", dimensions: "6″ × 6″" },
   "name-plaque-design-3":   { price: "$30", dimensions: "6″ × 6″" },
   "name-plaque-design-4":   { price: "$30", dimensions: "6″ × 8″" },

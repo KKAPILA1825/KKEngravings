@@ -14,6 +14,36 @@ export const photos: readonly Photo[] = [
     "height": 1152
   },
   {
+    "slug": "img-20251130-wa0009",
+    "title": "“Family” Bear Puzzle",
+    "category": "Family Keepsakes",
+    "alt": "Framed wooden sign reading Family with a cursive title and a bear family puzzle engraved with the names Mounika, Saranika, Vraj, and Vijay, sitting in grass.",
+    "thumb": "/images/img-20251130-wa0009.thumb.webp",
+    "full": "/images/img-20251130-wa0009.webp",
+    "width": 1536,
+    "height": 2040
+  },
+  {
+    "slug": "img-20261125-wa3992",
+    "title": "Handcrafted Keepsake · Recent Work",
+    "category": "Family Keepsakes",
+    "alt": "A recent personalized handcrafted keepsake by KK Engravings.",
+    "thumb": "/images/img-20261125-wa3992.thumb.webp",
+    "full": "/images/img-20261125-wa3992.webp",
+    "width": 1080,
+    "height": 1350
+  },
+  {
+    "slug": "one",
+    "title": "“Nadendla” Elephant Family Puzzle",
+    "category": "Family Keepsakes",
+    "alt": "Framed wood sign reading Nadendla with a hand-painted elephant family puzzle labeled Nanna, Amma, Anirudh, and Akshith.",
+    "thumb": "/images/one.thumb.webp",
+    "full": "/images/one.webp",
+    "width": 1184,
+    "height": 1516
+  },
+  {
     "slug": "pxl-20251101-222606965-portrait",
     "title": "“The Yadavalli Family” Nameplate",
     "category": "Family Keepsakes",
@@ -22,6 +52,26 @@ export const photos: readonly Photo[] = [
     "full": "/images/pxl-20251101-222606965-portrait.webp",
     "width": 1600,
     "height": 902
+  },
+  {
+    "slug": "pxl-20260126-225548306",
+    "title": "Engraved Keepsake · Night Shot",
+    "category": "Family Keepsakes",
+    "alt": "An engraved personalized keepsake photographed at night.",
+    "thumb": "/images/pxl-20260126-225548306.thumb.webp",
+    "full": "/images/pxl-20260126-225548306.webp",
+    "width": 1600,
+    "height": 2125
+  },
+  {
+    "slug": "screenshot-20250217-125534-2",
+    "title": "“Mum, You Are the Piece That Holds Us Together” Puzzle Plaque",
+    "category": "Family Keepsakes",
+    "alt": "Framed wooden plaque reading Mum You Are The Piece That Holds Us Together, with an interlocking puzzle piece arrangement engraved with the names Dad, Mum, Jack, Carol, and Arlene.",
+    "thumb": "/images/screenshot-20250217-125534-2.thumb.webp",
+    "full": "/images/screenshot-20250217-125534-2.webp",
+    "width": 1008,
+    "height": 1105
   },
   {
     "slug": "screenshot-20250217-130945",
@@ -34,6 +84,36 @@ export const photos: readonly Photo[] = [
     "height": 508
   },
   {
+    "slug": "unnamed",
+    "title": "Workshop Shot",
+    "category": "Family Keepsakes",
+    "alt": "A workshop shot of a handcrafted engraved piece.",
+    "thumb": "/images/unnamed.thumb.webp",
+    "full": "/images/unnamed.webp",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "unnamed-1",
+    "title": "Workshop Shot · Alt",
+    "category": "Family Keepsakes",
+    "alt": "A workshop shot of a handcrafted engraved piece.",
+    "thumb": "/images/unnamed-1.thumb.webp",
+    "full": "/images/unnamed-1.webp",
+    "width": 1024,
+    "height": 1024
+  },
+  {
+    "slug": "unnamed-2",
+    "title": "Workshop Shot · Detail",
+    "category": "Family Keepsakes",
+    "alt": "A workshop shot showing a detail of a handcrafted engraved piece.",
+    "thumb": "/images/unnamed-2.thumb.webp",
+    "full": "/images/unnamed-2.webp",
+    "width": 1024,
+    "height": 1024
+  },
+  {
     "slug": "img-1292",
     "title": "“Varun, Sports Minister of Hadley”",
     "category": "Nameplates",
@@ -42,6 +122,16 @@ export const photos: readonly Photo[] = [
     "full": "/images/img-1292.webp",
     "width": 1600,
     "height": 1067
+  },
+  {
+    "slug": "img-1317",
+    "title": "Engraved Piece · Studio Shot",
+    "category": "Nameplates",
+    "alt": "Studio shot of an engraved wooden piece by KK Engravings.",
+    "thumb": "/images/img-1317.thumb.webp",
+    "full": "/images/img-1317.webp",
+    "width": 1600,
+    "height": 1066
   },
   {
     "slug": "img-20250808-wa0004",
@@ -74,14 +164,24 @@ export const photos: readonly Photo[] = [
     "height": 917
   },
   {
-    "slug": "pxl-20250411-201822209-portrait-original",
-    "title": "“KAUNDINYA” Sports-Themed Block Letters",
+    "slug": "pxl-20250405-060244840",
+    "title": "“Hadrian” Dinosaur Shadow Box + Keychains",
     "category": "Nameplates",
-    "alt": "Oversized block letters spelling KAUNDINYA, each letter filled with sports graphics including soccer, football, and team logos on a red and dark backdrop.",
-    "thumb": "/images/pxl-20250411-201822209-portrait-original.thumb.webp",
-    "full": "/images/pxl-20250411-201822209-portrait-original.webp",
+    "alt": "Framed shadowbox spelling HADRIAN in bold red-outlined letters filled with dinosaur silhouettes, paired with cursive Praju and Snigdha keychains.",
+    "thumb": "/images/pxl-20250405-060244840.thumb.webp",
+    "full": "/images/pxl-20250405-060244840.webp",
     "width": 1600,
-    "height": 900
+    "height": 902
+  },
+  {
+    "slug": "pxl-20261201-164739391",
+    "title": "Recent Engraving",
+    "category": "Nameplates",
+    "alt": "A recent engraving piece by KK Engravings.",
+    "thumb": "/images/pxl-20261201-164739391.thumb.webp",
+    "full": "/images/pxl-20261201-164739391.webp",
+    "width": 1600,
+    "height": 1200
   },
   {
     "slug": "nardo-s-coaster",
@@ -102,6 +202,26 @@ export const photos: readonly Photo[] = [
     "full": "/images/pxl-20240723-215743241-mp.webp",
     "width": 1600,
     "height": 1858
+  },
+  {
+    "slug": "pxl-20240727-001158968",
+    "title": "Slate Coaster · Studio Detail",
+    "category": "Coasters",
+    "alt": "Detail shot of a slate coaster engraved by KK Engravings.",
+    "thumb": "/images/pxl-20240727-001158968.thumb.webp",
+    "full": "/images/pxl-20240727-001158968.webp",
+    "width": 1600,
+    "height": 2844
+  },
+  {
+    "slug": "pxl-20240902-235109034-mp",
+    "title": "Monogram Slate Coaster · Detail",
+    "category": "Coasters",
+    "alt": "Detail of a monogram slate coaster by KK Engravings.",
+    "thumb": "/images/pxl-20240902-235109034-mp.thumb.webp",
+    "full": "/images/pxl-20240902-235109034-mp.webp",
+    "width": 1600,
+    "height": 900
   },
   {
     "slug": "pxl-20250412-132523460-portrait-original",
@@ -164,6 +284,16 @@ export const photos: readonly Photo[] = [
     "height": 2844
   },
   {
+    "slug": "pxl-20251206-185854801-3",
+    "title": "Cocoa Mug, Sweater & Beanie Ornaments",
+    "category": "Ornaments",
+    "alt": "Four wooden Christmas ornaments shaped like a cocoa mug, sweaters, and a beanie, personalized with the names Vijay, Mounika, Viraj, and Saranika.",
+    "thumb": "/images/pxl-20251206-185854801-3.thumb.webp",
+    "full": "/images/pxl-20251206-185854801-3.webp",
+    "width": 1600,
+    "height": 2007
+  },
+  {
     "slug": "pxl-20251216-000312017-2",
     "title": "Family-Name Christmas Baubles (8 Families)",
     "category": "Ornaments",
@@ -172,6 +302,16 @@ export const photos: readonly Photo[] = [
     "full": "/images/pxl-20251216-000312017-2.webp",
     "width": 1600,
     "height": 1091
+  },
+  {
+    "slug": "pxl-20251219-125918327",
+    "title": "Teacher Appreciation Ornament Set (8)",
+    "category": "Ornaments",
+    "alt": "Eight rectangular layered wood ornaments personalized for teachers with colorful backing and names such as Mr. Karnowski, Mr. Dunavant, Mr. Lehman, Mrs. O’Malley, Coach Kistler, Mrs. Kronitz, Mrs. Katie, and Mr. D.",
+    "thumb": "/images/pxl-20251219-125918327.thumb.webp",
+    "full": "/images/pxl-20251219-125918327.webp",
+    "width": 1600,
+    "height": 1482
   },
   {
     "slug": "pxl-20251219-130153169-2",
@@ -204,6 +344,16 @@ export const photos: readonly Photo[] = [
     "height": 1059
   },
   {
+    "slug": "screenshot-20250218-212455",
+    "title": "“Amela + Josh” Reindeer Couple",
+    "category": "Ornaments",
+    "alt": "Round wooden ornament of two reindeer facing each other with a small heart above and the engraving Amela + Josh 2023.",
+    "thumb": "/images/screenshot-20250218-212455.thumb.webp",
+    "full": "/images/screenshot-20250218-212455.webp",
+    "width": 948,
+    "height": 620
+  },
+  {
     "slug": "keychain",
     "title": "Script-Name Keychains Collection",
     "category": "Keychains",
@@ -214,6 +364,16 @@ export const photos: readonly Photo[] = [
     "height": 1064
   },
   {
+    "slug": "pxl-20250419-015305351-mp",
+    "title": "Large Collection of Script Keychains",
+    "category": "Keychains",
+    "alt": "Dozens of cursive wooden name keychains laid out in rows with metal clasps, each engraved with a different personalized name.",
+    "thumb": "/images/pxl-20250419-015305351-mp.thumb.webp",
+    "full": "/images/pxl-20250419-015305351-mp.webp",
+    "width": 1600,
+    "height": 900
+  },
+  {
     "slug": "pxl-20250421-000314689-mp",
     "title": "“Una” Script Keychain + Oval Variants",
     "category": "Keychains",
@@ -222,6 +382,36 @@ export const photos: readonly Photo[] = [
     "full": "/images/pxl-20250421-000314689-mp.webp",
     "width": 1600,
     "height": 902
+  },
+  {
+    "slug": "pxl-20251123-185105420",
+    "title": "Engraved Keepsake · Portrait",
+    "category": "Keychains",
+    "alt": "A portrait-oriented photo of a personalized engraved keepsake.",
+    "thumb": "/images/pxl-20251123-185105420.thumb.webp",
+    "full": "/images/pxl-20251123-185105420.webp",
+    "width": 1600,
+    "height": 2125
+  },
+  {
+    "slug": "screenshot-20250209-215032-2",
+    "title": "Mini Animal Keychain Collection",
+    "category": "Keychains",
+    "alt": "A grid of tiny wooden animal keychains including hedgehogs, cats, elephants, and squirrels, each attached to a key ring.",
+    "thumb": "/images/screenshot-20250209-215032-2.thumb.webp",
+    "full": "/images/screenshot-20250209-215032-2.webp",
+    "width": 1008,
+    "height": 1202
+  },
+  {
+    "slug": "pxl-20250928-151402794",
+    "title": "Durga Devi Name Keychains (Set of 9)",
+    "category": "Devotional",
+    "alt": "Nine wooden keychains in a row, each engraved with the face of Durga Devi and personalized with a different name including Aishani, Abhirami, Amoolya, Niharika, Sloka, Disha, Samanvi, Aadya, and Kridha.",
+    "thumb": "/images/pxl-20250928-151402794.thumb.webp",
+    "full": "/images/pxl-20250928-151402794.webp",
+    "width": 1600,
+    "height": 406
   },
   {
     "slug": "pxl-20251206-192331330-portrait-original",
@@ -304,6 +494,26 @@ export const photos: readonly Photo[] = [
     "height": 2125
   },
   {
+    "slug": "screenshot-20250218-210442",
+    "title": "“Frank & Jenna” Mountain Ornament",
+    "category": "Milestones",
+    "alt": "Round wooden ornament with layered pine trees and mountains, engraved Let The Adventure Begin Frank & Jenna Established 2023.",
+    "thumb": "/images/screenshot-20250218-210442.thumb.webp",
+    "full": "/images/screenshot-20250218-210442.webp",
+    "width": 876,
+    "height": 853
+  },
+  {
+    "slug": "screenshot-20250218-210523",
+    "title": "“Kaitlyn & Michael” Engaged 2023 Mountain Ornament",
+    "category": "Milestones",
+    "alt": "Round wooden ornament with a layered mountain and tree scene, engraved Our Adventure Awaits Kaitlyn & Michael Engaged 2023.",
+    "thumb": "/images/screenshot-20250218-210523.thumb.webp",
+    "full": "/images/screenshot-20250218-210523.webp",
+    "width": 737,
+    "height": 711
+  },
+  {
     "slug": "screenshot-20250218-212339",
     "title": "“Elizabeth & Jonathan” Engagement Plaque",
     "category": "Milestones",
@@ -332,6 +542,36 @@ export const photos: readonly Photo[] = [
     "full": "/images/mt-rainier-wallpiece-2.webp",
     "width": 1600,
     "height": 533
+  },
+  {
+    "slug": "pxl-20250411-201822209-portrait-original",
+    "title": "“KAUNDINYA” Sports-Themed Wall Art",
+    "category": "Wall Art",
+    "alt": "Oversized block letters spelling KAUNDINYA, each letter filled with sports graphics including soccer, football, and team logos on a red and dark backdrop.",
+    "thumb": "/images/pxl-20250411-201822209-portrait-original.thumb.webp",
+    "full": "/images/pxl-20250411-201822209-portrait-original.webp",
+    "width": 1600,
+    "height": 900
+  },
+  {
+    "slug": "pxl-20260218-133551672",
+    "title": "“New York” Skyline Two-Panel Wall Art",
+    "category": "Wall Art",
+    "alt": "Two black rectangular wall panels forming a continuous New York skyline cutout in natural wood, with the Statue of Liberty and tall buildings.",
+    "thumb": "/images/pxl-20260218-133551672.thumb.webp",
+    "full": "/images/pxl-20260218-133551672.webp",
+    "width": 1600,
+    "height": 1205
+  },
+  {
+    "slug": "screenshot-20250218-212655",
+    "title": "“Kathrine & Alexander” Lovebirds Art",
+    "category": "Wall Art",
+    "alt": "Framed wooden art piece showing two silhouetted birds on a branch under a small red heart, engraved Kathrine & Alexander.",
+    "thumb": "/images/screenshot-20250218-212655.thumb.webp",
+    "full": "/images/screenshot-20250218-212655.webp",
+    "width": 738,
+    "height": 736
   },
   {
     "slug": "pxl-20251201-013926763-portrait",

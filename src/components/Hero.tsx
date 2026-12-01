@@ -3,12 +3,12 @@ import { site } from "../data/site.config";
 import { photos } from "../data/photos";
 import { HeroTrustLine } from "../modules/reviews/components";
 
-// Hero 4-pick, chosen for lighting, variety, and premium feel.
+// Hero 4-pick — Kaundinya wall-art as the anchor "showoff" piece.
 const HERO_SLUGS = [
-  "1760451020300",                       // "Appa" elephant family puzzle - anchor
-  "nardo-s-coaster",                     // Marble + walnut hexagon
-  "pxl-20251216-000312017-2",           // 8 family-name Christmas baubles
-  "img-20250808-wa0004",                 // Kamakshi/Kalyani round signs
+  "pxl-20250411-201822209-portrait-original", // "KAUNDINYA" sports-themed wall art — anchor
+  "nardo-s-coaster",                           // Marble + walnut hexagon coaster
+  "pxl-20260218-133551672",                    // New York skyline wall art
+  "1760451020300",                             // "Appa" elephant family puzzle
 ];
 
 export function Hero() {
@@ -72,52 +72,52 @@ export function Hero() {
         <div className="relative aspect-[4/5] sm:aspect-[5/5] md:aspect-[6/7]">
           <div className="absolute inset-0 grid grid-cols-6 grid-rows-6 gap-3 sm:gap-4">
             {picks[0] && (
-              <figure className="col-span-4 row-span-4 rounded-2xl overflow-hidden shadow-[var(--shadow-lift)] animate-float-slow">
+              <figure className="col-span-4 row-span-4 col-start-2 row-start-2 rounded-2xl overflow-hidden shadow-[var(--shadow-lift)] bg-[var(--color-ivory-soft)] animate-float-slow">
                 <img
                   src={picks[0].full}
                   alt={picks[0].alt}
                   width={picks[0].width}
                   height={picks[0].height}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain"
                   fetchPriority="high"
                   decoding="async"
                 />
               </figure>
             )}
             {picks[1] && (
-              <figure className="col-span-2 row-span-3 col-start-5 row-start-1 rounded-2xl overflow-hidden shadow-[var(--shadow-soft)]">
+              <figure className="col-span-2 row-span-2 col-start-5 row-start-1 rounded-2xl overflow-hidden shadow-[var(--shadow-soft)] bg-[var(--color-ivory-soft)]">
                 <img
                   src={picks[1].thumb}
                   alt={picks[1].alt}
                   width={picks[1].width}
                   height={picks[1].height}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain"
                   loading="eager"
                   decoding="async"
                 />
               </figure>
             )}
             {picks[2] && (
-              <figure className="col-span-2 row-span-3 col-start-5 row-start-4 rounded-2xl overflow-hidden shadow-[var(--shadow-soft)]">
+              <figure className="col-span-2 row-span-2 col-start-1 row-start-5 rounded-2xl overflow-hidden shadow-[var(--shadow-soft)] bg-[var(--color-ivory-soft)]">
                 <img
                   src={picks[2].thumb}
                   alt={picks[2].alt}
                   width={picks[2].width}
                   height={picks[2].height}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain"
                   loading="eager"
                   decoding="async"
                 />
               </figure>
             )}
             {picks[3] && (
-              <figure className="col-span-3 row-span-2 col-start-1 row-start-5 rounded-2xl overflow-hidden shadow-[var(--shadow-soft)]">
+              <figure className="col-span-2 row-span-2 col-start-5 row-start-5 rounded-2xl overflow-hidden shadow-[var(--shadow-soft)] bg-[var(--color-ivory-soft)]">
                 <img
                   src={picks[3].thumb}
                   alt={picks[3].alt}
                   width={picks[3].width}
                   height={picks[3].height}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain"
                   loading="eager"
                   decoding="async"
                 />

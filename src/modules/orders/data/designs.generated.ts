@@ -304,6 +304,18 @@ export const designs: readonly Design[] = [
     "alt": "Wall Art — Wall Art Design"
   },
   {
+    "id": "wall-art-newyork-skyline",
+    "categoryId": "wall-art",
+    "categoryLabel": "Wall Art",
+    "title": "Wall Art Newyork Skyline",
+    "designIndex": 0,
+    "imageFull": "/orders-images/wall-art-newyork-skyline.webp",
+    "imageThumb": "/orders-images/wall-art-newyork-skyline.thumb.webp",
+    "width": 1600,
+    "height": 1205,
+    "alt": "Wall Art — Wall Art Newyork Skyline"
+  },
+  {
     "id": "wall-art-deisgn-1",
     "categoryId": "wall-art",
     "categoryLabel": "Wall Art",

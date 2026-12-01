@@ -38,7 +38,7 @@ const META = {
   "PXL_20250204_135314324.MP.jpg": { title: "“ONEderful” First-Birthday Slate Pair", category: "Milestones", alt: "Two matching dark slate plaques reading Thank You For Making My Birthday ONEderful, from Kaathyayini, dated 7/9/24." },
   "PXL_20250210_022033451.MP~2.jpg": { title: "Bear Family Puzzle · Amma, Nanna, Kaathyayini & Kaundinya", category: "Family Keepsakes", alt: "Light wood interlocking bear family puzzle with a red heart, engraved with Amma, Nanna, Kaathyayini, and Kaundinya." },
   "PXL_20250405_060244840.jpg": { title: "“Hadrian” Dinosaur Shadow Box + Keychains", category: "Nameplates", alt: "Framed shadowbox spelling HADRIAN in bold red-outlined letters filled with dinosaur silhouettes, paired with cursive Praju and Snigdha keychains." },
-  "PXL_20250411_201822209.PORTRAIT.ORIGINAL.jpg": { title: "“KAUNDINYA” Sports-Themed Block Letters", category: "Nameplates", alt: "Oversized block letters spelling KAUNDINYA, each letter filled with sports graphics including soccer, football, and team logos on a red and dark backdrop." },
+  "PXL_20250411_201822209.PORTRAIT.ORIGINAL.jpg": { title: "“KAUNDINYA” Sports-Themed Wall Art", category: "Wall Art", alt: "Oversized block letters spelling KAUNDINYA, each letter filled with sports graphics including soccer, football, and team logos on a red and dark backdrop." },
   "PXL_20250412_132523460.PORTRAIT.ORIGINAL.jpg": { title: "Tree-of-Life Slate Coaster", category: "Coasters", alt: "Square dark slate coaster engraved with a detailed Tree of Life design." },
   "PXL_20250412_133202408.PORTRAIT.ORIGINAL.jpg": { title: "“K · Kapilas” Ornate Monogram Slate", category: "Coasters", alt: "Square dark slate coaster engraved with an ornate decorative letter K over the family name Kapilas." },
   "PXL_20250419_014533954.PORTRAIT.jpg": { title: "Name Keychains with Buddha Idol", category: "Keychains", alt: "A smiling carved wooden Buddha idol behind rows of cursive wood keychains reading Aishani, Abhirami, Amoolya, Agastya, Nivaan, Atulith, Samanvi, and Shourya." },
@@ -110,6 +110,18 @@ const META = {
 
   // Excluded per Phase 1 flag F1 (file failed HEIC decode, cannot verify content):
   // "20251008_092422.heic":  intentionally omitted
+
+  // ---- Generic placeholders for recent additions. Refine titles any time. ----
+  "IMG-20261125-WA3992.jpg":          { title: "Handcrafted Keepsake · Recent Work",  category: "Family Keepsakes", alt: "A recent personalized handcrafted keepsake by KK Engravings." },
+  "IMG_1317.jpg":                     { title: "Engraved Piece · Studio Shot",        category: "Nameplates",       alt: "Studio shot of an engraved wooden piece by KK Engravings." },
+  "PXL_20240727_001158968.jpg":       { title: "Slate Coaster · Studio Detail",       category: "Coasters",         alt: "Detail shot of a slate coaster engraved by KK Engravings." },
+  "PXL_20240902_235109034.MP.jpg":    { title: "Monogram Slate Coaster · Detail",     category: "Coasters",         alt: "Detail of a monogram slate coaster by KK Engravings." },
+  "PXL_20251123_185105420.jpg":       { title: "Engraved Keepsake · Portrait",        category: "Keychains",        alt: "A portrait-oriented photo of a personalized engraved keepsake." },
+  "PXL_20260126_225548306.jpg":       { title: "Engraved Keepsake · Night Shot",      category: "Family Keepsakes", alt: "An engraved personalized keepsake photographed at night." },
+  "PXL_20261201_164739391.jpg":       { title: "Recent Engraving",                    category: "Nameplates",       alt: "A recent engraving piece by KK Engravings." },
+  "unnamed.jpg":                      { title: "Workshop Shot",                       category: "Family Keepsakes", alt: "A workshop shot of a handcrafted engraved piece." },
+  "unnamed (1).jpg":                  { title: "Workshop Shot · Alt",                 category: "Family Keepsakes", alt: "A workshop shot of a handcrafted engraved piece." },
+  "unnamed (2).jpg":                  { title: "Workshop Shot · Detail",              category: "Family Keepsakes", alt: "A workshop shot showing a detail of a handcrafted engraved piece." },
 };
 
 const manifest = JSON.parse(await readFile(MANIFEST, "utf8"));
