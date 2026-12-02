@@ -14,6 +14,16 @@ export const photos: readonly Photo[] = [
     "height": 1152
   },
   {
+    "slug": "20261201-141212-collage",
+    "title": "KK Engravings · Studio Collage",
+    "category": "Family Keepsakes",
+    "alt": "A hand-assembled collage of personalized engraved pieces by KK Engravings, featured on the home page.",
+    "thumb": "/images/20261201-141212-collage.thumb.webp",
+    "full": "/images/20261201-141212-collage.webp",
+    "width": 1600,
+    "height": 2845
+  },
+  {
     "slug": "img-20251130-wa0009",
     "title": "“Family” Bear Puzzle",
     "category": "Family Keepsakes",

@@ -3,18 +3,11 @@ import { site } from "../data/site.config";
 import { photos } from "../data/photos";
 import { HeroTrustLine } from "../modules/reviews/components";
 
-// Hero 4-pick — Kaundinya wall-art as the anchor "showoff" piece.
-const HERO_SLUGS = [
-  "pxl-20250411-201822209-portrait-original", // "KAUNDINYA" sports-themed wall art — anchor
-  "nardo-s-coaster",                           // Marble + walnut hexagon coaster
-  "pxl-20260218-133551672",                    // New York skyline wall art
-  "1760451020300",                             // "Appa" elephant family puzzle
-];
+// Single featured collage shown beside the KK Engravings title on the home page.
+const HERO_COLLAGE_SLUG = "20261201-141212-collage";
 
 export function Hero() {
-  const picks = HERO_SLUGS
-    .map((s) => photos.find((p) => p.slug === s))
-    .filter((p): p is NonNullable<typeof p> => Boolean(p));
+  const collage = photos.find((p) => p.slug === HERO_COLLAGE_SLUG);
 
   return (
     <section
@@ -68,62 +61,21 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Collage */}
-        <div className="relative aspect-[4/5] sm:aspect-[5/5] md:aspect-[6/7]">
-          <div className="absolute inset-0 grid grid-cols-6 grid-rows-6 gap-3 sm:gap-4">
-            {picks[0] && (
-              <figure className="col-span-4 row-span-4 col-start-2 row-start-2 rounded-2xl overflow-hidden shadow-[var(--shadow-lift)] bg-[var(--color-ivory-soft)] animate-float-slow">
-                <img
-                  src={picks[0].full}
-                  alt={picks[0].alt}
-                  width={picks[0].width}
-                  height={picks[0].height}
-                  className="w-full h-full object-contain"
-                  fetchPriority="high"
-                  decoding="async"
-                />
-              </figure>
-            )}
-            {picks[1] && (
-              <figure className="col-span-2 row-span-2 col-start-5 row-start-1 rounded-2xl overflow-hidden shadow-[var(--shadow-soft)] bg-[var(--color-ivory-soft)]">
-                <img
-                  src={picks[1].thumb}
-                  alt={picks[1].alt}
-                  width={picks[1].width}
-                  height={picks[1].height}
-                  className="w-full h-full object-contain"
-                  loading="eager"
-                  decoding="async"
-                />
-              </figure>
-            )}
-            {picks[2] && (
-              <figure className="col-span-2 row-span-2 col-start-1 row-start-5 rounded-2xl overflow-hidden shadow-[var(--shadow-soft)] bg-[var(--color-ivory-soft)]">
-                <img
-                  src={picks[2].thumb}
-                  alt={picks[2].alt}
-                  width={picks[2].width}
-                  height={picks[2].height}
-                  className="w-full h-full object-contain"
-                  loading="eager"
-                  decoding="async"
-                />
-              </figure>
-            )}
-            {picks[3] && (
-              <figure className="col-span-2 row-span-2 col-start-5 row-start-5 rounded-2xl overflow-hidden shadow-[var(--shadow-soft)] bg-[var(--color-ivory-soft)]">
-                <img
-                  src={picks[3].thumb}
-                  alt={picks[3].alt}
-                  width={picks[3].width}
-                  height={picks[3].height}
-                  className="w-full h-full object-contain"
-                  loading="eager"
-                  decoding="async"
-                />
-              </figure>
-            )}
-          </div>
+        {/* Single featured collage image — natural aspect, no letterbox */}
+        <div className="relative">
+          {collage && (
+            <figure className="rounded-2xl overflow-hidden shadow-[var(--shadow-lift)] animate-float-slow">
+              <img
+                src={collage.full}
+                alt={collage.alt}
+                width={collage.width}
+                height={collage.height}
+                className="block w-full h-auto"
+                fetchPriority="high"
+                decoding="async"
+              />
+            </figure>
+          )}
           {/* Gold ribbon accent */}
           <div
             aria-hidden

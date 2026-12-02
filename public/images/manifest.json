@@ -24,6 +24,14 @@
     "height": 2845
   },
   {
+    "source": "20261201_141212-COLLAGE.jpg",
+    "slug": "20261201-141212-collage",
+    "thumb": "/images/20261201-141212-collage.thumb.webp",
+    "full": "/images/20261201-141212-collage.webp",
+    "width": 1600,
+    "height": 2845
+  },
+  {
     "source": "IMG-20250808-WA0004.jpg",
     "slug": "img-20250808-wa0004",
     "thumb": "/images/img-20250808-wa0004.thumb.webp",
@@ -94,6 +102,14 @@
     "full": "/images/img-1295.webp",
     "width": 1600,
     "height": 2400
+  },
+  {
+    "source": "IMG_1317.CR3",
+    "slug": "img-1317",
+    "thumb": "/images/img-1317.thumb.webp",
+    "full": "/images/img-1317.webp",
+    "width": 1600,
+    "height": 1066
   },
   {
     "source": "IMG_1317.jpg",
