@@ -14,16 +14,6 @@ export const photos: readonly Photo[] = [
     "height": 1152
   },
   {
-    "slug": "20261201-141212-collage",
-    "title": "KK Engravings · Studio Collage",
-    "category": "Family Keepsakes",
-    "alt": "A hand-assembled collage of personalized engraved pieces by KK Engravings, featured on the home page.",
-    "thumb": "/images/20261201-141212-collage.thumb.webp",
-    "full": "/images/20261201-141212-collage.webp",
-    "width": 1600,
-    "height": 2845
-  },
-  {
     "slug": "img-20251130-wa0009",
     "title": "“Family” Bear Puzzle",
     "category": "Family Keepsakes",
@@ -42,6 +32,16 @@ export const photos: readonly Photo[] = [
     "full": "/images/img-20261125-wa3992.webp",
     "width": 1080,
     "height": 1350
+  },
+  {
+    "slug": "kk-engravings-collage-resized",
+    "title": "KK Engravings · Studio Collage",
+    "category": "Family Keepsakes",
+    "alt": "A hand-assembled collage of personalized engraved pieces by KK Engravings, featured on the home page.",
+    "thumb": "/images/kk-engravings-collage-resized.thumb.webp",
+    "full": "/images/kk-engravings-collage-resized.webp",
+    "width": 705,
+    "height": 1255
   },
   {
     "slug": "one",

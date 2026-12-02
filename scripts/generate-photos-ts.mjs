@@ -112,7 +112,7 @@ const META = {
   // "20251008_092422.heic":  intentionally omitted
 
   // ---- Hero collage (featured on the home page) ----
-  "20261201_141212-COLLAGE.jpg": { title: "KK Engravings · Studio Collage", category: "Family Keepsakes", alt: "A hand-assembled collage of personalized engraved pieces by KK Engravings, featured on the home page." },
+  "KK_Engravings_Collage_Resized.png": { title: "KK Engravings · Studio Collage", category: "Family Keepsakes", alt: "A hand-assembled collage of personalized engraved pieces by KK Engravings, featured on the home page." },
 
   // ---- Generic placeholders for recent additions. Refine titles any time. ----
   "IMG-20261125-WA3992.jpg":          { title: "Handcrafted Keepsake · Recent Work",  category: "Family Keepsakes", alt: "A recent personalized handcrafted keepsake by KK Engravings." },

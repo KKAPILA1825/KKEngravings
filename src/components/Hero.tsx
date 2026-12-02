@@ -4,7 +4,7 @@ import { photos } from "../data/photos";
 import { HeroTrustLine } from "../modules/reviews/components";
 
 // Single featured collage shown beside the KK Engravings title on the home page.
-const HERO_COLLAGE_SLUG = "20261201-141212-collage";
+const HERO_COLLAGE_SLUG = "kk-engravings-collage-resized";
 
 export function Hero() {
   const collage = photos.find((p) => p.slug === HERO_COLLAGE_SLUG);
