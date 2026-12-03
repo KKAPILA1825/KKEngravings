@@ -9,9 +9,12 @@ import { MIN_REVIEWS_FOR_HERO } from "./config";
 export function StarsDisplay({
   rating,
   size = "md",
+  emptyClassName = "text-[var(--color-walnut)]/20",
 }: {
   rating: number;
   size?: "sm" | "md" | "lg";
+  /** Color for the unfilled stars — override on dark backgrounds. */
+  emptyClassName?: string;
 }) {
   const sz = size === "lg" ? "text-2xl" : size === "sm" ? "text-sm" : "text-lg";
   const safe = Math.max(0, Math.min(5, Math.round(rating)));
@@ -21,7 +24,7 @@ export function StarsDisplay({
       aria-label={`${safe} out of 5 stars`}
     >
       <span className="text-[var(--color-gold)]">{"★".repeat(safe)}</span>
-      <span className="text-[var(--color-walnut)]/20">
+      <span className={emptyClassName}>
         {"★".repeat(5 - safe)}
       </span>
     </span>

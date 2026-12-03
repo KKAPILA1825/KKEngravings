@@ -1,12 +1,12 @@
 import { Nav } from "./components/Nav";
 import { Hero } from "./components/Hero";
-import { About } from "./components/About";
 import { Gallery } from "./components/Gallery";
 import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
 import { BackToTop } from "./components/BackToTop";
 import { OrdersRoot } from "./modules/orders/OrdersRoot";
 import { ReviewsRoot } from "./modules/reviews/ReviewsRoot";
+import { ReviewsBanner } from "./modules/reviews/ReviewsBanner";
 
 export default function App() {
   return (
@@ -24,7 +24,7 @@ export default function App() {
             fallback={
               <main>
                 <Hero />
-                <About />
+                <ReviewsBanner />
                 <Gallery />
                 <Contact />
               </main>

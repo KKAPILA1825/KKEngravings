@@ -1,35 +1,47 @@
-import { Fragment, useEffect, useState } from "react";
-import { Menu, X, ShoppingBag } from "lucide-react";
+import { useEffect, useState, type ReactNode } from "react";
+import { Menu, X, ShoppingBag, Star } from "lucide-react";
 import { useScrollSpy } from "../hooks/useScrollSpy";
 import { site } from "../data/site.config";
 
-const LINKS = [
-  { id: "home", label: "Home" },
-  { id: "about", label: "About" },
-  { id: "gallery", label: "Gallery" },
-  { id: "contact", label: "Contact" },
-] as const;
+// Nav order: Home · About · Shop · Reviews · Gallery · Contact.
+// "section" links scroll to an id on the home page; "route" links open a
+// hash-routed page (#/orders, #/reviews).
+type NavLink =
+  | { kind: "section"; id: string; label: string }
+  | { kind: "route"; href: string; label: string; icon: ReactNode };
 
-// Final nav order is: Home · Shop · About · Gallery · Contact.
-// Shop is injected after the first link so it sits 2nd.
+const LINKS: readonly NavLink[] = [
+  { kind: "section", id: "home", label: "Home" },
+  { kind: "section", id: "about", label: "About" },
+  { kind: "route", href: "#/orders", label: "Shop", icon: <ShoppingBag size={15} aria-hidden /> },
+  { kind: "route", href: "#/reviews", label: "Reviews", icon: <Star size={15} aria-hidden /> },
+  { kind: "section", id: "gallery", label: "Gallery" },
+  { kind: "section", id: "contact", label: "Contact" },
+];
 
-function useOrdersActive() {
-  const [active, setActive] = useState<boolean>(
-    typeof window !== "undefined" && window.location.hash.startsWith("#/orders"),
+const SECTION_IDS = LINKS.flatMap((l) => (l.kind === "section" ? [l.id] : []));
+
+function useHash() {
+  const [hash, setHash] = useState<string>(
+    typeof window !== "undefined" ? window.location.hash : "",
   );
   useEffect(() => {
-    const onChange = () => setActive(window.location.hash.startsWith("#/orders"));
+    const onChange = () => setHash(window.location.hash);
     window.addEventListener("hashchange", onChange);
     return () => window.removeEventListener("hashchange", onChange);
   }, []);
-  return active;
+  return hash;
 }
 
 export function Nav() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const active = useScrollSpy(LINKS.map((l) => l.id), 120);
-  const ordersActive = useOrdersActive();
+  const active = useScrollSpy(SECTION_IDS, 120);
+  const hash = useHash();
+  const onRoute = hash.startsWith("#/");
+  const isActive = (l: NavLink) =>
+    l.kind === "route" ? hash.startsWith(l.href) : !onRoute && active === l.id;
+  const hrefOf = (l: NavLink) => (l.kind === "route" ? l.href : `#${l.id}`);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -71,52 +83,29 @@ export function Nav() {
           </a>
 
           <ul className="hidden md:flex items-center gap-1">
-            {LINKS.map((l, idx) => {
-              const isActive = !ordersActive && active === l.id;
+            {LINKS.map((l) => {
+              const on = isActive(l);
               return (
-                <Fragment key={l.id}>
-                  <li>
-                    <a
-                      href={`#${l.id}`}
-                      aria-current={isActive ? "page" : undefined}
-                      className={`relative px-3 py-2 text-sm rounded-md transition-colors ${
-                        isActive
-                          ? "text-[var(--color-walnut-dark)]"
-                          : "text-[var(--color-charcoal-soft)] hover:text-[var(--color-walnut-dark)]"
+                <li key={l.label}>
+                  <a
+                    href={hrefOf(l)}
+                    aria-current={on ? "page" : undefined}
+                    className={`relative inline-flex items-center gap-1.5 px-3 py-2 text-sm rounded-md transition-colors ${
+                      on
+                        ? "text-[var(--color-walnut-dark)]"
+                        : "text-[var(--color-charcoal-soft)] hover:text-[var(--color-walnut-dark)]"
+                    }`}
+                  >
+                    {l.kind === "route" && l.icon}
+                    {l.label}
+                    <span
+                      aria-hidden
+                      className={`absolute left-3 right-3 -bottom-0.5 h-px bg-[var(--color-gold)] transition-opacity duration-300 ${
+                        on ? "opacity-100" : "opacity-0"
                       }`}
-                    >
-                      {l.label}
-                      <span
-                        aria-hidden
-                        className={`absolute left-3 right-3 -bottom-0.5 h-px bg-[var(--color-gold)] transition-opacity duration-300 ${
-                          isActive ? "opacity-100" : "opacity-0"
-                        }`}
-                      />
-                    </a>
-                  </li>
-                  {idx === 0 && (
-                    <li>
-                      <a
-                        href="#/orders"
-                        aria-current={ordersActive ? "page" : undefined}
-                        className={`relative inline-flex items-center gap-1.5 px-3 py-2 text-sm rounded-md transition-colors ${
-                          ordersActive
-                            ? "text-[var(--color-walnut-dark)]"
-                            : "text-[var(--color-charcoal-soft)] hover:text-[var(--color-walnut-dark)]"
-                        }`}
-                      >
-                        <ShoppingBag size={15} aria-hidden />
-                        Shop
-                        <span
-                          aria-hidden
-                          className={`absolute left-3 right-3 -bottom-0.5 h-px bg-[var(--color-gold)] transition-opacity duration-300 ${
-                            ordersActive ? "opacity-100" : "opacity-0"
-                          }`}
-                        />
-                      </a>
-                    </li>
-                  )}
-                </Fragment>
+                    />
+                  </a>
+                </li>
               );
             })}
           </ul>
@@ -138,41 +127,24 @@ export function Nav() {
             id="mobile-menu"
             className="md:hidden pb-4 pt-1 flex flex-col gap-1 border-t border-[color-mix(in_oklab,var(--color-walnut)_18%,transparent)]"
           >
-            {LINKS.map((l, idx) => {
-              const isActive = !ordersActive && active === l.id;
+            {LINKS.map((l) => {
+              const on = isActive(l);
               return (
-                <Fragment key={l.id}>
-                  <li>
-                    <a
-                      href={`#${l.id}`}
-                      onClick={() => setOpen(false)}
-                      aria-current={isActive ? "page" : undefined}
-                      className={`block px-3 py-3 text-base rounded-md ${
-                        isActive
-                          ? "text-[var(--color-walnut-dark)] bg-[var(--color-ivory-deep)]"
-                          : "text-[var(--color-charcoal-soft)]"
-                      }`}
-                    >
-                      {l.label}
-                    </a>
-                  </li>
-                  {idx === 0 && (
-                    <li>
-                      <a
-                        href="#/orders"
-                        onClick={() => setOpen(false)}
-                        aria-current={ordersActive ? "page" : undefined}
-                        className={`flex items-center gap-2 px-3 py-3 text-base rounded-md ${
-                          ordersActive
-                            ? "text-[var(--color-walnut-dark)] bg-[var(--color-ivory-deep)]"
-                            : "text-[var(--color-charcoal-soft)]"
-                        }`}
-                      >
-                        <ShoppingBag size={16} aria-hidden /> Shop
-                      </a>
-                    </li>
-                  )}
-                </Fragment>
+                <li key={l.label}>
+                  <a
+                    href={hrefOf(l)}
+                    onClick={() => setOpen(false)}
+                    aria-current={on ? "page" : undefined}
+                    className={`flex items-center gap-2 px-3 py-3 text-base rounded-md ${
+                      on
+                        ? "text-[var(--color-walnut-dark)] bg-[var(--color-ivory-deep)]"
+                        : "text-[var(--color-charcoal-soft)]"
+                    }`}
+                  >
+                    {l.kind === "route" && l.icon}
+                    {l.label}
+                  </a>
+                </li>
               );
             })}
           </ul>
