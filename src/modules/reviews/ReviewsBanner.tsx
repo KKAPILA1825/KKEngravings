@@ -34,6 +34,32 @@ export function ReviewsBanner() {
   const [focused, setFocused] = useState(false);
   const elapsedRef = useRef(0);
 
+  // ---- swipe state (touch only) ----
+  // dragX: how far the finger has moved sideways, in px (0 when not dragging).
+  // tieSide: with only 2 slides the "other" slide is both next and previous;
+  // this says which side it should sit on (+1 right, -1 left).
+  const [dragX, setDragX] = useState(0);
+  const [dragging, setDragging] = useState(false);
+  const [tieSide, setTieSide] = useState<1 | -1>(1);
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const gesture = useRef<{
+    id: number;
+    x: number;
+    y: number;
+    t: number;
+    mode: "pending" | "drag" | "scroll";
+  } | null>(null);
+  const prevRel = useRef<Record<string, number>>({});
+  const settleTimer = useRef<number | undefined>(undefined);
+
+  // After a slide leaves to the left, move the "other" slide back to its
+  // resting place on the right (it's off-screen, so the hop isn't visible).
+  const settleTieRight = useCallback(() => {
+    window.clearTimeout(settleTimer.current);
+    settleTimer.current = window.setTimeout(() => setTieSide(1), 550);
+  }, []);
+  useEffect(() => () => window.clearTimeout(settleTimer.current), []);
+
   useEffect(() => {
     let active = true;
     fetchPublishedReviews()
@@ -54,13 +80,80 @@ export function ReviewsBanner() {
   ];
   const count = slides.length;
   const rotating = count > 1;
-  const paused = hovered || focused;
+  const paused = hovered || focused || dragging;
   const slideMs = reviews.length >= MANY_REVIEWS ? SLIDE_MS_MANY : SLIDE_MS_FEW;
 
-  const goTo = useCallback((next: number) => {
-    elapsedRef.current = 0;
-    setIndex(next);
-  }, []);
+  const goTo = useCallback(
+    (next: number, side: 1 | -1 = -1) => {
+      elapsedRef.current = 0;
+      setTieSide(side);
+      if (side < 0) settleTieRight();
+      setIndex(((next % count) + count) % count);
+    },
+    [count, settleTieRight],
+  );
+
+  // Slide position relative to the current one: 0 = on screen, +1 = waiting
+  // on the right, -1 = waiting on the left. Wraps around so it's a loop.
+  const relOf = (i: number) => {
+    let rel = (((i - index) % count) + count) % count;
+    if (rel > count / 2 || (rel === count / 2 && tieSide < 0)) rel -= count;
+    return rel;
+  };
+
+  // Remember where each slide was after every commit, so the next render can
+  // tell which slides jumped sides (done in an effect, not during render).
+  useEffect(() => {
+    const map: Record<string, number> = {};
+    slides.forEach((sl, i) => {
+      map[sl.key] = relOf(i);
+    });
+    prevRel.current = map;
+  });
+
+  // ---- swipe handlers ----
+  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!rotating || e.pointerType === "mouse") return;
+    gesture.current = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), mode: "pending" };
+  };
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const g = gesture.current;
+    if (!g || g.id !== e.pointerId || g.mode === "scroll") return;
+    const dx = e.clientX - g.x;
+    const dy = e.clientY - g.y;
+    if (g.mode === "pending") {
+      // Decide once: sideways → swipe, up/down → leave it to page scrolling.
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      if (Math.abs(dy) >= Math.abs(dx)) {
+        g.mode = "scroll";
+        return;
+      }
+      g.mode = "drag";
+      e.currentTarget.setPointerCapture(e.pointerId);
+      setDragging(true);
+    }
+    window.clearTimeout(settleTimer.current);
+    setTieSide(dx < 0 ? 1 : -1);
+    setDragX(dx);
+  };
+  const endGesture = (e: React.PointerEvent<HTMLDivElement>) => {
+    const g = gesture.current;
+    if (!g || g.id !== e.pointerId) return;
+    gesture.current = null;
+    if (g.mode !== "drag") return;
+    const dx = e.clientX - g.x;
+    const width = trackRef.current?.offsetWidth || 1;
+    const velocity = Math.abs(dx) / Math.max(performance.now() - g.t, 1); // px per ms
+    const committed = e.type === "pointerup" && (Math.abs(dx) > width * 0.2 || (velocity > 0.5 && Math.abs(dx) > 30));
+    setDragging(false);
+    setDragX(0);
+    if (committed) {
+      if (dx < 0) goTo(index + 1, -1); // swipe left → next
+      else goTo(index - 1, 1); // swipe right → previous
+    } else {
+      settleTieRight(); // snapped back: let the other slide return to the right
+    }
+  };
 
   // Slide timer. Accumulates frame deltas so pausing (or a hidden tab, where
   // rAF stops) simply freezes progress instead of skipping slides.
@@ -73,13 +166,15 @@ export function ReviewsBanner() {
       last = now;
       if (elapsedRef.current >= slideMs) {
         elapsedRef.current = 0;
+        setTieSide(-1);
+        settleTieRight();
         setIndex((i) => (i + 1) % count);
       }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [rotating, paused, count, slideMs]);
+  }, [rotating, paused, count, slideMs, settleTieRight]);
 
   return (
     <section aria-label="Customer reviews" className="bg-[var(--color-ivory)]">
@@ -108,12 +203,30 @@ export function ReviewsBanner() {
             }}
           />
 
-          <div className="relative px-6 sm:px-12 lg:px-16 pt-10 sm:pt-12 pb-6 sm:pb-7">
+          <div className="relative pt-10 sm:pt-12 pb-6 sm:pb-7">
             {/* All slides share one grid cell, so the banner keeps the height of
-                the tallest slide and never jumps while rotating. */}
-            <div className="grid" aria-live={paused ? "polite" : "off"}>
+                the tallest slide and never jumps while rotating. Each slide is
+                shifted sideways by whole widths; on touch screens a sideways
+                swipe drags them with the finger (touch-action keeps vertical
+                page scrolling native). */}
+            <div
+              ref={trackRef}
+              className="grid select-none"
+              style={{ touchAction: "pan-y" }}
+              aria-live={paused ? "polite" : "off"}
+              onPointerDown={onPointerDown}
+              onPointerMove={onPointerMove}
+              onPointerUp={endGesture}
+              onPointerCancel={endGesture}
+            >
               {slides.map((slide, i) => {
                 const current = i === index;
+                const rel = relOf(i);
+                // A slide that wraps from one side to the other (or is far away)
+                // must jump without animating, or it would fly across the screen.
+                const before = prevRel.current[slide.key];
+                const jumped = before !== undefined && Math.abs(before - rel) > 1;
+                const near = Math.abs(rel) <= 1;
                 return (
                   <div
                     key={slide.key}
@@ -122,9 +235,12 @@ export function ReviewsBanner() {
                     aria-label={rotating ? `${i + 1} of ${count}` : undefined}
                     aria-hidden={!current}
                     inert={!current}
-                    className={`[grid-area:1/1] flex flex-col items-center justify-center text-center transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                      current ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3 pointer-events-none"
-                    }`}
+                    className={`[grid-area:1/1] flex flex-col items-center justify-center text-center px-6 sm:px-12 lg:px-16 ${
+                      dragging || jumped || !near
+                        ? ""
+                        : "transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                    } ${near ? "" : "invisible"} ${current ? "" : "pointer-events-none"}`}
+                    style={{ transform: `translateX(calc(${rel * 100}% + ${dragX}px))` }}
                   >
                     {slide.kind === "quote" ? (
                       <>
@@ -163,7 +279,7 @@ export function ReviewsBanner() {
             {/* Footer: dots centered, "See all reviews" at the right end.
                 Equal side columns keep the dots truly centered; on phones the
                 link drops to its own line so many dots still fit centered. */}
-            <div className="mt-8 flex flex-col items-center gap-3 sm:grid sm:grid-cols-[1fr_auto_1fr]">
+            <div className="mt-8 px-6 sm:px-12 lg:px-16 flex flex-col items-center gap-3 sm:grid sm:grid-cols-[1fr_auto_1fr]">
               <span aria-hidden className="hidden sm:block" />
               {rotating ? (
                 <div className="flex items-center justify-center gap-2" role="group" aria-label="Choose slide">
@@ -175,7 +291,7 @@ export function ReviewsBanner() {
                         type="button"
                         aria-label={`Show slide ${i + 1} of ${count}`}
                         aria-current={current ? "true" : undefined}
-                        onClick={() => goTo(i)}
+                        onClick={() => goTo(i, i < index && count > 2 ? 1 : -1)}
                         className="group grid place-items-center h-6 px-0.5"
                       >
                         <span

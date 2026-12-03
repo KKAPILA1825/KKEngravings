@@ -17,6 +17,8 @@ export const categories: readonly CategoryMeta[] = [
   { id: "wall-art", label: "Wall Art", tagline: "Layered wood and skyline cutouts" },
   { id: "luggage-tags", label: "Luggage Tags", tagline: "Leather monogram tags" },
   { id: "gift-card-holders", label: "Gift Card Holders", tagline: "Wooden card sleeves" },
+  { id: "wedding-plaques", label: "Wedding Plaques", tagline: "Engagement and couple keepsakes" },
+  { id: "kitchen", label: "Kitchen", tagline: "Engraved spatulas and utensils" },
 ] as const;
 
 export const categoryById = (id: string): CategoryMeta | undefined =>

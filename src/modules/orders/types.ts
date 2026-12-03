@@ -8,7 +8,9 @@ export type CategoryId =
   | "name-plaques"
   | "ornaments"
   | "pet-ornaments"
-  | "wall-art";
+  | "wall-art"
+  | "wedding-plaques"
+  | "kitchen";
 
 export type Design = {
   id: string;

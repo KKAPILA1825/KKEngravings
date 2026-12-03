@@ -86,13 +86,8 @@ export function ProductDetailsPanel({ design, onViewCart }: Props) {
         </h2>
         {(() => {
           const pricing = getPricing(design.id);
-          if (!pricing) {
-            return (
-              <p className="mt-2 text-sm text-[var(--color-charcoal-soft)]/80">
-                Price to be confirmed by KK Engravings after review.
-              </p>
-            );
-          }
+          // No price/dimensions yet → show nothing; add them in pricing.ts later.
+          if (!pricing) return null;
           return (
             <div className="mt-3 space-y-0.5">
               <p className="font-serif text-2xl text-[var(--color-walnut-dark)]">

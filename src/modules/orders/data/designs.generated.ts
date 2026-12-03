@@ -16,6 +16,18 @@ export const designs: readonly Design[] = [
     "alt": "Baby Plaques — Baby Plaque Design 1"
   },
   {
+    "id": "baby-plaque-design-2",
+    "categoryId": "baby-plaques",
+    "categoryLabel": "Baby Plaques",
+    "title": "Baby Plaque Design 2",
+    "designIndex": 2,
+    "imageFull": "/orders-images/baby-plaque-design-2.webp",
+    "imageThumb": "/orders-images/baby-plaque-design-2.thumb.webp",
+    "width": 502,
+    "height": 508,
+    "alt": "Baby Plaques — Baby Plaque Design 2"
+  },
+  {
     "id": "coaster-design-1",
     "categoryId": "coasters",
     "categoryLabel": "Coasters",
@@ -52,6 +64,66 @@ export const designs: readonly Design[] = [
     "alt": "Coasters — Coaster Design 3"
   },
   {
+    "id": "coaster-design-4",
+    "categoryId": "coasters",
+    "categoryLabel": "Coasters",
+    "title": "Coaster Design 4",
+    "designIndex": 4,
+    "imageFull": "/orders-images/coaster-design-4.webp",
+    "imageThumb": "/orders-images/coaster-design-4.thumb.webp",
+    "width": 1600,
+    "height": 1858,
+    "alt": "Coasters — Coaster Design 4"
+  },
+  {
+    "id": "coaster-design-5",
+    "categoryId": "coasters",
+    "categoryLabel": "Coasters",
+    "title": "Coaster Design 5",
+    "designIndex": 5,
+    "imageFull": "/orders-images/coaster-design-5.webp",
+    "imageThumb": "/orders-images/coaster-design-5.thumb.webp",
+    "width": 1600,
+    "height": 900,
+    "alt": "Coasters — Coaster Design 5"
+  },
+  {
+    "id": "coaster-design-6",
+    "categoryId": "coasters",
+    "categoryLabel": "Coasters",
+    "title": "Coaster Design 6",
+    "designIndex": 6,
+    "imageFull": "/orders-images/coaster-design-6.webp",
+    "imageThumb": "/orders-images/coaster-design-6.thumb.webp",
+    "width": 1600,
+    "height": 900,
+    "alt": "Coasters — Coaster Design 6"
+  },
+  {
+    "id": "coaster-design-7",
+    "categoryId": "coasters",
+    "categoryLabel": "Coasters",
+    "title": "Coaster Design 7",
+    "designIndex": 7,
+    "imageFull": "/orders-images/coaster-design-7.webp",
+    "imageThumb": "/orders-images/coaster-design-7.thumb.webp",
+    "width": 1600,
+    "height": 900,
+    "alt": "Coasters — Coaster Design 7"
+  },
+  {
+    "id": "coaster-design-8",
+    "categoryId": "coasters",
+    "categoryLabel": "Coasters",
+    "title": "Coaster Design 8",
+    "designIndex": 8,
+    "imageFull": "/orders-images/coaster-design-8.webp",
+    "imageThumb": "/orders-images/coaster-design-8.thumb.webp",
+    "width": 1600,
+    "height": 1591,
+    "alt": "Coasters — Coaster Design 8"
+  },
+  {
     "id": "family-plaque-design-1",
     "categoryId": "family-plaques",
     "categoryLabel": "Family Plaques",
@@ -86,6 +158,18 @@ export const designs: readonly Design[] = [
     "width": 722,
     "height": 799,
     "alt": "Family Plaques — Family Plaque Design 3"
+  },
+  {
+    "id": "family-plaque-design-4",
+    "categoryId": "family-plaques",
+    "categoryLabel": "Family Plaques",
+    "title": "Family Plaque Design 4",
+    "designIndex": 4,
+    "imageFull": "/orders-images/family-plaque-design-4.webp",
+    "imageThumb": "/orders-images/family-plaque-design-4.thumb.webp",
+    "width": 1008,
+    "height": 1105,
+    "alt": "Family Plaques — Family Plaque Design 4"
   },
   {
     "id": "gift-crd-holder-design",
@@ -160,6 +244,78 @@ export const designs: readonly Design[] = [
     "alt": "Keychains — Keychain Design 5"
   },
   {
+    "id": "keychain-design-6",
+    "categoryId": "keychains",
+    "categoryLabel": "Keychains",
+    "title": "Keychain Design 6",
+    "designIndex": 6,
+    "imageFull": "/orders-images/keychain-design-6.webp",
+    "imageThumb": "/orders-images/keychain-design-6.thumb.webp",
+    "width": 1024,
+    "height": 1024,
+    "alt": "Keychains — Keychain Design 6"
+  },
+  {
+    "id": "keychain-design-7",
+    "categoryId": "keychains",
+    "categoryLabel": "Keychains",
+    "title": "Keychain Design 7",
+    "designIndex": 7,
+    "imageFull": "/orders-images/keychain-design-7.webp",
+    "imageThumb": "/orders-images/keychain-design-7.thumb.webp",
+    "width": 1024,
+    "height": 1024,
+    "alt": "Keychains — Keychain Design 7"
+  },
+  {
+    "id": "keychain-design-8",
+    "categoryId": "keychains",
+    "categoryLabel": "Keychains",
+    "title": "Keychain Design 8",
+    "designIndex": 8,
+    "imageFull": "/orders-images/keychain-design-8.webp",
+    "imageThumb": "/orders-images/keychain-design-8.thumb.webp",
+    "width": 1024,
+    "height": 1024,
+    "alt": "Keychains — Keychain Design 8"
+  },
+  {
+    "id": "keychain-design-9",
+    "categoryId": "keychains",
+    "categoryLabel": "Keychains",
+    "title": "Keychain Design 9",
+    "designIndex": 9,
+    "imageFull": "/orders-images/keychain-design-9.webp",
+    "imageThumb": "/orders-images/keychain-design-9.thumb.webp",
+    "width": 1008,
+    "height": 1202,
+    "alt": "Keychains — Keychain Design 9"
+  },
+  {
+    "id": "keychain-design-10",
+    "categoryId": "keychains",
+    "categoryLabel": "Keychains",
+    "title": "Keychain Design 10",
+    "designIndex": 10,
+    "imageFull": "/orders-images/keychain-design-10.webp",
+    "imageThumb": "/orders-images/keychain-design-10.thumb.webp",
+    "width": 1600,
+    "height": 1887,
+    "alt": "Keychains — Keychain Design 10"
+  },
+  {
+    "id": "kitchen-design-1",
+    "categoryId": "kitchen",
+    "categoryLabel": "Kitchen",
+    "title": "Kitchen Design 1",
+    "designIndex": 1,
+    "imageFull": "/orders-images/kitchen-design-1.webp",
+    "imageThumb": "/orders-images/kitchen-design-1.thumb.webp",
+    "width": 1600,
+    "height": 902,
+    "alt": "Kitchen — Kitchen Design 1"
+  },
+  {
     "id": "luggage-tag",
     "categoryId": "luggage-tags",
     "categoryLabel": "Luggage Tags",
@@ -170,6 +326,18 @@ export const designs: readonly Design[] = [
     "width": 1600,
     "height": 1200,
     "alt": "Luggage Tags — Luggage Tag Design"
+  },
+  {
+    "id": "luggage-tag-design-2",
+    "categoryId": "luggage-tags",
+    "categoryLabel": "Luggage Tags",
+    "title": "Luggage Tag Design 2",
+    "designIndex": 2,
+    "imageFull": "/orders-images/luggage-tag-design-2.webp",
+    "imageThumb": "/orders-images/luggage-tag-design-2.thumb.webp",
+    "width": 1600,
+    "height": 2125,
+    "alt": "Luggage Tags — Luggage Tag Design 2"
   },
   {
     "id": "name-plaque-1",
@@ -218,6 +386,18 @@ export const designs: readonly Design[] = [
     "width": 1600,
     "height": 1067,
     "alt": "Name Plaques — Name Plaque Design 4"
+  },
+  {
+    "id": "name-plaque-design-5",
+    "categoryId": "name-plaques",
+    "categoryLabel": "Name Plaques",
+    "title": "Name Plaque Design 5",
+    "designIndex": 5,
+    "imageFull": "/orders-images/name-plaque-design-5.webp",
+    "imageThumb": "/orders-images/name-plaque-design-5.thumb.webp",
+    "width": 1600,
+    "height": 1066,
+    "alt": "Name Plaques — Name Plaque Design 5"
   },
   {
     "id": "ornament-deisgn-1",
@@ -278,6 +458,66 @@ export const designs: readonly Design[] = [
     "width": 1600,
     "height": 1059,
     "alt": "Ornaments — Ornament Design · Design #5"
+  },
+  {
+    "id": "ornament-design-6",
+    "categoryId": "ornaments",
+    "categoryLabel": "Ornaments",
+    "title": "Ornament Design 6",
+    "designIndex": 6,
+    "imageFull": "/orders-images/ornament-design-6.webp",
+    "imageThumb": "/orders-images/ornament-design-6.thumb.webp",
+    "width": 1080,
+    "height": 1350,
+    "alt": "Ornaments — Ornament Design 6"
+  },
+  {
+    "id": "ornament-design-7",
+    "categoryId": "ornaments",
+    "categoryLabel": "Ornaments",
+    "title": "Ornament Design 7",
+    "designIndex": 7,
+    "imageFull": "/orders-images/ornament-design-7.webp",
+    "imageThumb": "/orders-images/ornament-design-7.thumb.webp",
+    "width": 1600,
+    "height": 2007,
+    "alt": "Ornaments — Ornament Design 7"
+  },
+  {
+    "id": "ornament-design-8",
+    "categoryId": "ornaments",
+    "categoryLabel": "Ornaments",
+    "title": "Ornament Design 8",
+    "designIndex": 8,
+    "imageFull": "/orders-images/ornament-design-8.webp",
+    "imageThumb": "/orders-images/ornament-design-8.thumb.webp",
+    "width": 1600,
+    "height": 1091,
+    "alt": "Ornaments — Ornament Design 8"
+  },
+  {
+    "id": "ornament-design-9",
+    "categoryId": "ornaments",
+    "categoryLabel": "Ornaments",
+    "title": "Ornament Design 9",
+    "designIndex": 9,
+    "imageFull": "/orders-images/ornament-design-9.webp",
+    "imageThumb": "/orders-images/ornament-design-9.thumb.webp",
+    "width": 876,
+    "height": 853,
+    "alt": "Ornaments — Ornament Design 9"
+  },
+  {
+    "id": "ornament-design-10",
+    "categoryId": "ornaments",
+    "categoryLabel": "Ornaments",
+    "title": "Ornament Design 10",
+    "designIndex": 10,
+    "imageFull": "/orders-images/ornament-design-10.webp",
+    "imageThumb": "/orders-images/ornament-design-10.thumb.webp",
+    "width": 737,
+    "height": 711,
+    "alt": "Ornaments — Ornament Design 10"
   },
   {
     "id": "pet-ornaments",
@@ -362,5 +602,41 @@ export const designs: readonly Design[] = [
     "width": 1600,
     "height": 902,
     "alt": "Wall Art — Wall Art Design 4"
+  },
+  {
+    "id": "wall-art-design-5",
+    "categoryId": "wall-art",
+    "categoryLabel": "Wall Art",
+    "title": "Wall Art Design 5",
+    "designIndex": 5,
+    "imageFull": "/orders-images/wall-art-design-5.webp",
+    "imageThumb": "/orders-images/wall-art-design-5.thumb.webp",
+    "width": 1600,
+    "height": 902,
+    "alt": "Wall Art — Wall Art Design 5"
+  },
+  {
+    "id": "wedding-plaque-design-1",
+    "categoryId": "wedding-plaques",
+    "categoryLabel": "Wedding Plaques",
+    "title": "Wedding Plaque Design 1",
+    "designIndex": 1,
+    "imageFull": "/orders-images/wedding-plaque-design-1.webp",
+    "imageThumb": "/orders-images/wedding-plaque-design-1.thumb.webp",
+    "width": 1007,
+    "height": 739,
+    "alt": "Wedding Plaques — Wedding Plaque Design 1"
+  },
+  {
+    "id": "wedding-plaque-design-2",
+    "categoryId": "wedding-plaques",
+    "categoryLabel": "Wedding Plaques",
+    "title": "Wedding Plaque Design 2",
+    "designIndex": 2,
+    "imageFull": "/orders-images/wedding-plaque-design-2.webp",
+    "imageThumb": "/orders-images/wedding-plaque-design-2.thumb.webp",
+    "width": 738,
+    "height": 736,
+    "alt": "Wedding Plaques — Wedding Plaque Design 2"
   }
 ] as const;

@@ -28,6 +28,7 @@ const BY_CATEGORY: Record<CategoryId, readonly Variant[]> = {
   ornaments: [
     V("ornaments", "Snowflake bauble", "Round wood snowflake with name"),
     V("ornaments", "Sweater / mug ornament", "Themed cut-out shape with name"),
+    V("ornaments", "Layered scene ornament", "Multi-layer wood scene with names and date"),
   ],
   "pet-ornaments": [
     V("pet-ornaments", "Paw-print ornament", "Wooden paw-print disc with pet name"),
@@ -42,9 +43,17 @@ const BY_CATEGORY: Record<CategoryId, readonly Variant[]> = {
   ],
   "luggage-tags": [
     V("luggage-tags", "Leather luggage tag", "Tan leather with monogram and name"),
+    V("luggage-tags", "Wood / metal luggage tag", "Engraved wooden or metal tag"),
   ],
   "gift-card-holders": [
     V("gift-card-holders", "Wooden card holder", "Sleeve-style wooden gift-card holder"),
+  ],
+  "wedding-plaques": [
+    V("wedding-plaques", "Layered scene plaque", "Multi-layer wood scene with couple names and date"),
+    V("wedding-plaques", "Framed couple plaque", "Framed wood plaque with names on a stand"),
+  ],
+  kitchen: [
+    V("kitchen", "Engraved wooden spatula", "Wooden spatula engraved with name or design"),
   ],
 };
 

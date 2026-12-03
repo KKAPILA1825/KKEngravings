@@ -31,6 +31,8 @@ const CATEGORY_RULES = [
   { test: /^(gift\s*c(?:ard|rd)\s*holder)/i, id: "gift-card-holders", label: "Gift Card Holders" },
   { test: /^luggage/i, id: "luggage-tags", label: "Luggage Tags" },
   { test: /^wall/i, id: "wall-art", label: "Wall Art" },
+  { test: /^wedding\s*plaque/i, id: "wedding-plaques", label: "Wedding Plaques" },
+  { test: /^kitchen/i, id: "kitchen", label: "Kitchen" },
 ];
 
 function slugify(name) {
