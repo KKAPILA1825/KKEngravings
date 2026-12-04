@@ -75,7 +75,8 @@ export function Hero() {
         {/* Featured collage, scaled (never cropped). On desktop it's taken out of
             the row's height calculation and sized to the left column's height
             and extends a little past the top label and the bottom buttons. */}
-        <div className="relative md:self-stretch">
+        {/* Hidden on phones (below md) — the hero is text-only there. */}
+        <div className="relative hidden md:block md:self-stretch">
           {collage && (
             <div className="flex justify-center md:absolute md:inset-x-0 md:-inset-y-20">
               <figure

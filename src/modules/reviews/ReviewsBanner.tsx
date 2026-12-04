@@ -10,8 +10,9 @@ import { StarsDisplay } from "./components";
 
 // Fewer reviews → linger longer on each one.
 const SLIDE_MS_FEW = 25_000; // under 5 reviews
-const SLIDE_MS_MANY = 15_000; // 5 or more reviews
+const SLIDE_MS_MANY = 10_000; // 5 or more reviews
 const MANY_REVIEWS = 5;
+const MAX_REVIEWS = 10; // only the newest 10 published reviews rotate here
 
 const QUOTE = "Every piece begins as a simple idea, and ends as something worth keeping.";
 
@@ -64,7 +65,14 @@ export function ReviewsBanner() {
     let active = true;
     fetchPublishedReviews()
       .then((d) => {
-        if (active) setReviews(d.reviews.filter((r) => r.body || r.headline).sort(byNewest));
+        if (active) {
+          setReviews(
+            d.reviews
+              .filter((r) => r.body || r.headline)
+              .sort(byNewest)
+              .slice(0, MAX_REVIEWS),
+          );
+        }
       })
       .catch(() => {
         // Endpoint missing or offline — banner falls back to the quote alone.
