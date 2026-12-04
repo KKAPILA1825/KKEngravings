@@ -9,7 +9,13 @@ import {
   SortToggle,
   StarsDisplay,
 } from "../components";
-import { leaveReviews, navigate, parseSort, useHashRoute } from "../router";
+import {
+  leaveReviews,
+  navigate,
+  parseFocusReview,
+  parseSort,
+  useHashRoute,
+} from "../router";
 
 type State =
   | { kind: "loading" }
@@ -21,6 +27,8 @@ export function ReviewsListPage() {
   const { hash } = useHashRoute();
   const [state, setState] = useState<State>({ kind: "loading" });
   const [sort, setSort] = useState<SortKey>(() => parseSort(hash));
+  const focusId = parseFocusReview(hash);
+  const [highlightId, setHighlightId] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -56,6 +64,23 @@ export function ReviewsListPage() {
     }
     return copy;
   }, [state, sort]);
+
+  // Arrived from the home banner's "Read more": scroll to that review and
+  // highlight it briefly.
+  useEffect(() => {
+    if (state.kind !== "ok" || !focusId) return;
+    const el = document.getElementById(`review-${focusId}`);
+    if (!el) return;
+    const raf = requestAnimationFrame(() => {
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      setHighlightId(focusId);
+    });
+    const t = window.setTimeout(() => setHighlightId(null), 3500);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.clearTimeout(t);
+    };
+  }, [state.kind, focusId]);
 
   const retry = () => {
     setState({ kind: "loading" });
@@ -176,7 +201,13 @@ export function ReviewsListPage() {
       {state.kind === "ok" && sortedReviews.length > 0 && (
         <ul className="space-y-4">
           {sortedReviews.map((r) => (
-            <li key={r.id}>
+            <li
+              key={r.id}
+              id={`review-${r.id}`}
+              className={`scroll-mt-28 rounded-2xl transition-shadow duration-700 ${
+                highlightId === r.id ? "ring-2 ring-[var(--color-gold)] ring-offset-4 ring-offset-[var(--color-ivory)]" : ""
+              }`}
+            >
               <ReviewCard review={r} />
             </li>
           ))}

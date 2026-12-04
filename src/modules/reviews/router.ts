@@ -16,6 +16,17 @@ export function parseSort(hash: string): "newest" | "highest" {
   return new URLSearchParams(q).get("sort") === "highest" ? "highest" : "newest";
 }
 
+/** `#/reviews?review=<id>` → "<id>" (used by the home banner's "Read more"). */
+export function parseFocusReview(hash: string): string | null {
+  const q = hash.split("?")[1];
+  if (!q) return null;
+  return new URLSearchParams(q).get("review");
+}
+
+export function reviewLink(id: string): string {
+  return `#/reviews?${new URLSearchParams({ review: id }).toString()}`;
+}
+
 export function navigate(route: ReviewsRoute, params?: Record<string, string>): void {
   if (route === "none") return;
   let path = route === "new" ? "#/reviews/new" : "#/reviews";

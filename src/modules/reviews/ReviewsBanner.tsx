@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Review } from "./types";
 import { fetchPublishedReviews } from "./data";
 import { StarsDisplay } from "./components";
+import { reviewLink } from "./router";
 
 // Walnut banner below the hero. Rotates the workshop quote plus every
 // published review (fetched live from the reviews endpoint, so newly approved
@@ -265,9 +266,10 @@ export function ReviewsBanner() {
                           rating={slide.review.rating}
                           emptyClassName="text-[var(--color-ivory)]/20"
                         />
-                        <blockquote className="mt-3 font-serif italic text-[var(--color-ivory)] text-lg sm:text-xl lg:text-2xl leading-snug max-w-3xl text-balance line-clamp-5 sm:line-clamp-4">
-                          “{slide.review.body || slide.review.headline}”
-                        </blockquote>
+                        <ClampedReview
+                          id={slide.review.id}
+                          text={slide.review.body || slide.review.headline}
+                        />
                         <p className="mt-5 text-xs uppercase tracking-[0.25em] text-[var(--color-gold-soft)]">
                           {reviewerName(slide.review)}
                           {slide.review.city || slide.review.state ? (
@@ -327,5 +329,42 @@ export function ReviewsBanner() {
         </div>
       </div>
     </section>
+  );
+}
+
+// Review text limited to 4–5 lines. If it's cut off, a "Read more" link opens
+// the Reviews page scrolled to this exact review. Detected by measuring
+// overflow, so it adapts to screen width and font.
+function ClampedReview({ id, text }: { id: string; text: string }) {
+  const ref = useRef<HTMLQuoteElement | null>(null);
+  const [clipped, setClipped] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const check = () => setClipped(el.scrollHeight > el.clientHeight + 1);
+    check();
+    const ro = new ResizeObserver(check);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [text]);
+
+  return (
+    <>
+      <blockquote
+        ref={ref}
+        className="mt-3 font-serif italic text-[var(--color-ivory)] text-lg sm:text-xl lg:text-2xl leading-snug max-w-3xl text-balance line-clamp-5 sm:line-clamp-4"
+      >
+        “{text}”
+      </blockquote>
+      {clipped && (
+        <a
+          href={reviewLink(id)}
+          className="mt-2 text-sm text-[var(--color-gold-soft)] hover:text-[var(--color-ivory)] underline underline-offset-4 decoration-[var(--color-gold-soft)]/50"
+        >
+          Read more
+        </a>
+      )}
+    </>
   );
 }
